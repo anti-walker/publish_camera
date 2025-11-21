@@ -1,0 +1,4 @@
+[01m[K/home/nvidia/workspace/cam_ros22/src/h265_capture/src/h265_publisher3.cpp:[m[K In member function ‘[01m[Kvoid CameraProcessor::processingLoop()[m[K’:
+[01m[K/home/nvidia/workspace/cam_ros22/src/h265_capture/src/h265_publisher3.cpp:704:20:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Klatency[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+  704 |             double [01;35m[Klatency[m[K = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count();
+      |                    [01;35m[K^~~~~~~[m[K

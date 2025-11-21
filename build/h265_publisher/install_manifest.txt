@@ -1,0 +1,17 @@
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/lib/h265_publisher/h265_publisher
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/ament_index/resource_index/package_run_dependencies/h265_publisher
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/ament_index/resource_index/parent_prefix_path/h265_publisher
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/environment/ament_prefix_path.sh
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/environment/ament_prefix_path.dsv
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/environment/path.sh
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/environment/path.dsv
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/local_setup.bash
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/local_setup.sh
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/local_setup.zsh
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/local_setup.dsv
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/package.dsv
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/ament_index/resource_index/packages/h265_publisher
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/cmake/ament_cmake_export_dependencies-extras.cmake
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/cmake/h265_publisherConfig.cmake
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/cmake/h265_publisherConfig-version.cmake
+/home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/package.xml

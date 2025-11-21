@@ -1,0 +1,72 @@
+[0.021s] Invoking command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher': /usr/bin/cmake /home/nvidia/workspace/cam_ros22/src/h265_capture -DCMAKE_INSTALL_PREFIX=/home/nvidia/workspace/cam_ros22/install/h265_publisher
+[0.313s] -- The C compiler identification is GNU 11.4.0
+[0.543s] -- The CXX compiler identification is GNU 11.4.0
+[0.584s] -- Detecting C compiler ABI info
+[0.727s] -- Detecting C compiler ABI info - done
+[0.751s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.753s] -- Detecting C compile features
+[0.755s] -- Detecting C compile features - done
+[0.768s] -- Detecting CXX compiler ABI info
+[0.922s] -- Detecting CXX compiler ABI info - done
+[0.941s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.941s] -- Detecting CXX compile features
+[0.943s] -- Detecting CXX compile features - done
+[0.953s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.240s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.452s] -- Found rclcpp: 16.0.14 (/opt/ros/humble/share/rclcpp/cmake)
+[1.579s] -- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[1.589s] -- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.609s] -- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[1.638s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.674s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.772s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.779s] -- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.962s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[2.017s] -- Found FastRTPS: /opt/ros/humble/include  
+[2.085s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[2.108s] -- Looking for pthread.h
+[2.256s] -- Looking for pthread.h - found
+[2.257s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[2.403s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[2.405s] -- Found Threads: TRUE  
+[2.542s] -- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[2.614s] -- Found image_transport: 3.1.12 (/opt/ros/humble/share/image_transport/cmake)
+[2.675s] -- Found cv_bridge: 3.2.1 (/opt/ros/humble/share/cv_bridge/cmake)
+[2.702s] -- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") 
+[2.703s] -- Checking for modules 'gstreamer-1.0;gstreamer-app-1.0'
+[2.743s] --   Found gstreamer-1.0, version 1.20.3
+[2.761s] --   Found gstreamer-app-1.0, version 1.20.1
+[2.969s] -- Configuring done
+[3.099s] -- Generating done
+[3.113s] -- Build files have been written to: /home/nvidia/workspace/cam_ros22/build/h265_publisher
+[3.139s] Invoked command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher' returned '0': /usr/bin/cmake /home/nvidia/workspace/cam_ros22/src/h265_capture -DCMAKE_INSTALL_PREFIX=/home/nvidia/workspace/cam_ros22/install/h265_publisher
+[3.144s] Invoking command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher': /usr/bin/cmake --build /home/nvidia/workspace/cam_ros22/build/h265_publisher -- -j12 -l12
+[3.246s] [ 50%] [32mBuilding CXX object CMakeFiles/h265_publisher.dir/src/h265_publisher3.cpp.o[0m
+[8.237s] [01m[K/home/nvidia/workspace/cam_ros22/src/h265_capture/src/h265_publisher3.cpp:[m[K In member function ‘[01m[Kvoid CameraProcessor::processingLoop()[m[K’:
+[8.238s] [01m[K/home/nvidia/workspace/cam_ros22/src/h265_capture/src/h265_publisher3.cpp:704:20:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Klatency[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[8.238s]   704 |             double [01;35m[Klatency[m[K = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count();
+[8.238s]       |                    [01;35m[K^~~~~~~[m[K
+[14.118s] [100%] [32m[1mLinking CXX executable h265_publisher[0m
+[15.150s] [100%] Built target h265_publisher
+[15.176s] Invoked command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher' returned '0': /usr/bin/cmake --build /home/nvidia/workspace/cam_ros22/build/h265_publisher -- -j12 -l12
+[15.198s] Invoking command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher': /usr/bin/cmake --install /home/nvidia/workspace/cam_ros22/build/h265_publisher
+[15.212s] -- Install configuration: ""
+[15.212s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/lib/h265_publisher/h265_publisher
+[15.215s] -- Set runtime path of "/home/nvidia/workspace/cam_ros22/install/h265_publisher/lib/h265_publisher/h265_publisher" to ""
+[15.215s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/ament_index/resource_index/package_run_dependencies/h265_publisher
+[15.216s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/ament_index/resource_index/parent_prefix_path/h265_publisher
+[15.216s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/environment/ament_prefix_path.sh
+[15.216s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/environment/ament_prefix_path.dsv
+[15.216s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/environment/path.sh
+[15.217s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/environment/path.dsv
+[15.217s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/local_setup.bash
+[15.217s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/local_setup.sh
+[15.218s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/local_setup.zsh
+[15.218s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/local_setup.dsv
+[15.218s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/package.dsv
+[15.218s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/ament_index/resource_index/packages/h265_publisher
+[15.219s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/cmake/ament_cmake_export_dependencies-extras.cmake
+[15.219s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/cmake/h265_publisherConfig.cmake
+[15.219s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/cmake/h265_publisherConfig-version.cmake
+[15.219s] -- Installing: /home/nvidia/workspace/cam_ros22/install/h265_publisher/share/h265_publisher/package.xml
+[15.224s] Invoked command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher' returned '0': /usr/bin/cmake --install /home/nvidia/workspace/cam_ros22/build/h265_publisher

@@ -1,0 +1,6 @@
+Invoking command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher': /usr/bin/cmake /home/nvidia/workspace/cam_ros22/src/h265_capture -DCMAKE_INSTALL_PREFIX=/home/nvidia/workspace/cam_ros22/install/h265_publisher
+Invoked command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher' returned '0': /usr/bin/cmake /home/nvidia/workspace/cam_ros22/src/h265_capture -DCMAKE_INSTALL_PREFIX=/home/nvidia/workspace/cam_ros22/install/h265_publisher
+Invoking command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher': /usr/bin/cmake --build /home/nvidia/workspace/cam_ros22/build/h265_publisher -- -j12 -l12
+Invoked command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher' returned '0': /usr/bin/cmake --build /home/nvidia/workspace/cam_ros22/build/h265_publisher -- -j12 -l12
+Invoking command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher': /usr/bin/cmake --install /home/nvidia/workspace/cam_ros22/build/h265_publisher
+Invoked command in '/home/nvidia/workspace/cam_ros22/build/h265_publisher' returned '0': /usr/bin/cmake --install /home/nvidia/workspace/cam_ros22/build/h265_publisher

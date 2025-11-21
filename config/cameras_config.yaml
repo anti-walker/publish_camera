@@ -1,0 +1,99 @@
+cameras:
+  - name: "ser1-800"
+    device: "/dev/video0"
+    width: 3840
+    height: 2160
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/ser1/image_raw"
+    frame_id: "front_camera_frame"
+
+  - name: "ser2-800"
+    device: "/dev/video4"
+    width: 3840
+    height: 2160
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/ser2/image_raw"
+    frame_id: "front_camera_frame"
+
+  - name: "ser3-300"
+    device: "/dev/video2"
+    width: 1920
+    height: 1536
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/ser3/image_raw"
+    frame_id: "front_camera_frame"
+
+  - name: "ser4-300"
+    device: "/dev/video3"
+    width: 1920
+    height: 1536
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/ser4/image_raw"
+    frame_id: "front_camera_frame"
+
+  - name: "ser5-300"
+    device: "/dev/video6"
+    width: 1920
+    height: 1536
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/ser5/image_raw"
+    frame_id: "front_camera_frame"
+
+  - name: "ser6-300"
+    device: "/dev/video7"
+    width: 1920
+    height: 1536
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/ser6/image_raw"
+    frame_id: "front_camera_frame"
+
+  - name: "rear_camera1"
+    device: "/dev/video3"
+    width: 1920
+    height: 1536
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/rear1/image_raw"
+    frame_id: "rear_camera_frame"
+
+  - name: "left_camera1"
+    device: "/dev/video0"
+    width: 3840
+    height: 2160
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/left1/image_raw"
+    frame_id: "left_camera_frame"
+
+  - name: "left_camera2"
+    device: "/dev/video4"
+    width: 3840
+    height: 2160
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/left2/image_raw"
+    frame_id: "left_camera_frame"
+
+  - name: "front_camera2"
+    device: "/dev/video6"
+    width: 1920
+    height: 1536
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/front2/image_raw"
+    frame_id: "front_camera_frame"
+
+  - name: "rear_camera2"
+    device: "/dev/video7"
+    width: 1920
+    height: 1536
+    format: "UYVY"
+    framerate: 30
+    topic_name: "camera/rear2/image_raw"
+    frame_id: "rear_camera_frame"

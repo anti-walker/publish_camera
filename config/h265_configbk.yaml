@@ -1,0 +1,288 @@
+# Jetson Orin 多摄像头配置
+# 此文件用于配置多个CSI摄像头的参数和全局设置
+
+# 摄像头配置列表
+cameras:
+  # 前置摄像头配置
+  - device: "/dev/video0"
+    width: 3840
+    height: 2160
+    fps: 30
+    bitrate: 5000000
+    topic_name: "camera/front0/h265"
+    display_name: "front0_camera"
+    # 可选参数：摄像头方向（0, 90, 180, 270）
+    rotation: 0
+    # 可选参数：是否启用图像翻转
+    flip_horizontal: false
+    flip_vertical: false
+    # v4l2src device=/dev/video0 io-mode=2 ! 
+    # video/x-raw, format=UYVY, width=3840, height=2160, framerate=30/1! 
+    # nvvidconv nvbuf-memory-type=nvbuf-mem-surface-array ! 
+    # video/x-raw(memory:NVMM), format=NV12 ! 
+    # tee name=t ! 
+    # queue ! nvv4l2h265enc bitrate=2500000 ! 
+    # h265parse ! 
+    # video/x-h265, stream-format=byte-stream ! 
+    # appsink name=appsink 
+    # t. ! queue ! nvvidconv nvbuf-memory-type=nvbuf-mem-surface-array interpolation-method=1 ! 
+    # video/x-raw(memory:NVMM), width=320, height=240, format=NV12  ! nv3dsink
+    pipeline_str: >-
+      v4l2src device=/dev/video0 io-mode=2 ! 
+      video/x-raw,format=UYVY,width=3840,height=2160,framerate=30/1 ! nvvidconv nvbuf-memory-type=nvbuf-mem-surface-array ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      tee name=t ! 
+      queue ! 
+      nvv4l2h265enc control_rate=1 bitrate=10000000 vbv-size=3000000 idrinterval=60 insert-sps-pps=1 ! 
+      h265parse ! 
+      video/x-h265,stream-format=byte-stream ! 
+      appsink name=appsink 
+      t. ! queue ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      nvvidconv flip-method=0 ! 
+      video/x-raw(memory:NVMM),width=320,height=240,format=NV12 ! 
+      nvvidconv ! 
+      video/x-raw, format=BGRx ! 
+      nvvidconv ! video/x-raw,format=BGRx ! 
+      videoconvert ! video/x-raw,format=BGR ! 
+      shmsink socket-path=/tmp/gst_shm9 sync=false wait-for-connection=false shm-size=614400
+
+  # # 后置摄像头配置
+  - device: "/dev/video4"
+    width: 3840
+    height: 2160
+    fps: 30
+    bitrate: 5000000
+    topic_name: "camera/front1/h265"
+    display_name: "front1_camera"
+    rotation: 0
+    flip_horizontal: false
+    flip_vertical: false
+    pipeline_str: >-
+      v4l2src device=/dev/video4 io-mode=2 ! 
+      video/x-raw,format=UYVY,width=3840,height=2160,framerate=30/1 ! nvvidconv nvbuf-memory-type=nvbuf-mem-surface-array ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      tee name=t ! 
+      queue ! 
+      nvv4l2h265enc bitrate=10000000 ! 
+      h265parse ! 
+      video/x-h265,stream-format=byte-stream ! 
+      appsink name=appsink 
+      t. ! queue ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      nvvidconv flip-method=0 ! 
+      video/x-raw(memory:NVMM),width=320,height=240,format=NV12 ! 
+      nvvidconv ! 
+      video/x-raw, format=BGRx ! 
+      nvvidconv ! video/x-raw,format=BGRx ! 
+      videoconvert ! video/x-raw,format=BGR ! 
+      shmsink socket-path=/tmp/gst_shm1 sync=false wait-for-connection=false shm-size=614400
+
+  # # 左侧摄像头配置 back
+  - device: "/dev/video2"
+    width: 1920
+    height: 1536
+    fps: 30
+    bitrate: 5000000
+    topic_name: "camera/front2/h265"
+    display_name: "front2_camera"
+    rotation: 0
+    flip_horizontal: false
+    flip_vertical: false
+    pipeline_str: >-
+      v4l2src device=/dev/video2 io-mode=2 ! 
+      video/x-raw,format=UYVY,width=1920,height=1536,framerate=30/1 ! nvvidconv nvbuf-memory-type=nvbuf-mem-surface-array ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      tee name=t ! 
+      queue ! 
+      nvv4l2h265enc control_rate=1 bitrate=3000000 vbv-size=1000000 idrinterval=60 insert-sps-pps=1 ! 
+      h265parse ! 
+      video/x-h265,stream-format=byte-stream ! 
+      appsink name=appsink 
+      t. ! queue ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      nvvidconv flip-method=0 ! 
+      video/x-raw(memory:NVMM),width=320,height=240,format=NV12 ! 
+      nvvidconv ! 
+      video/x-raw, format=BGRx ! 
+      nvvidconv ! video/x-raw,format=BGRx ! 
+      videoconvert ! video/x-raw,format=BGR ! 
+      shmsink socket-path=/tmp/gst_shm2 sync=false wait-for-connection=false shm-size=614400
+
+  # # 右侧摄像头配置
+  - device: "/dev/video3"
+    width: 1920
+    height: 1536
+    fps: 30
+    bitrate: 5000000
+    topic_name: "camera/front3/h265"
+    display_name: "front3_camera"
+    rotation: 0
+    flip_horizontal: false
+    flip_vertical: false
+    pipeline_str: >-
+      v4l2src device=/dev/video3 io-mode=2 ! 
+      video/x-raw,format=UYVY,width=1920,height=1536,framerate=30/1 ! nvvidconv nvbuf-memory-type=nvbuf-mem-surface-array ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      tee name=t ! 
+      queue ! 
+      nvv4l2h265enc control_rate=1 bitrate=3000000 vbv-size=1000000 idrinterval=60 insert-sps-pps=1 ! 
+      h265parse ! 
+      video/x-h265,stream-format=byte-stream ! 
+      appsink name=appsink 
+      t. ! queue ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      nvvidconv flip-method=0 ! 
+      video/x-raw(memory:NVMM),width=320,height=240,format=NV12 ! 
+      nvvidconv ! 
+      video/x-raw, format=BGRx ! 
+      nvvidconv ! video/x-raw,format=BGRx ! 
+      videoconvert ! video/x-raw,format=BGR ! 
+      shmsink socket-path=/tmp/gst_shm3 sync=false wait-for-connection=false shm-size=614400
+
+  # # # 红外摄像头配置（如果有）
+  - device: "/dev/video6"
+    width: 1920
+    height: 1536
+    fps: 30
+    bitrate: 5000000
+    topic_name: "camera/front4/h265"
+    display_name: "front4_camera"
+    rotation: 0
+    flip_horizontal: false
+    flip_vertical: false
+    pipeline_str: >-
+      v4l2src device=/dev/video6 io-mode=2 ! 
+      video/x-raw,format=UYVY,width=1920,height=1536,framerate=30/1 ! nvvidconv nvbuf-memory-type=nvbuf-mem-surface-array ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      tee name=t ! 
+      queue ! 
+      nvv4l2h265enc control_rate=1 bitrate=3000000 vbv-size=1000000 idrinterval=60 insert-sps-pps=1 ! 
+      h265parse ! 
+      video/x-h265,stream-format=byte-stream ! 
+      appsink name=appsink 
+      t. ! queue ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      nvvidconv flip-method=0 ! 
+      video/x-raw(memory:NVMM),width=320,height=240,format=NV12 ! 
+      nvvidconv ! 
+      video/x-raw, format=BGRx ! 
+      nvvidconv ! video/x-raw,format=BGRx ! 
+      videoconvert ! video/x-raw,format=BGR ! 
+      shmsink socket-path=/tmp/gst_shm6 sync=false wait-for-connection=false shm-size=614400
+
+  # # # 红外摄像头配置（如果有）
+  - device: "/dev/video7"
+    width: 1920
+    height: 1536
+    fps: 30
+    bitrate: 5000000
+    topic_name: "camera/front5/h265"
+    display_name: "front5_camera"
+    rotation: 0
+    flip_horizontal: false
+    flip_vertical: false
+    pipeline_str: >-
+      v4l2src device=/dev/video7 io-mode=2 ! 
+      video/x-raw,format=UYVY,width=1920,height=1536,framerate=30/1 ! nvvidconv nvbuf-memory-type=nvbuf-mem-surface-array ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      tee name=t ! 
+      queue ! 
+      nvv4l2h265enc control_rate=1 bitrate=3000000 vbv-size=1000000 idrinterval=60 insert-sps-pps=1 ! 
+      h265parse ! 
+      video/x-h265,stream-format=byte-stream ! 
+      appsink name=appsink 
+      t. ! queue ! 
+      video/x-raw(memory:NVMM),format=NV12 ! 
+      nvvidconv flip-method=0 ! 
+      video/x-raw(memory:NVMM),width=320,height=240,format=NV12 ! 
+      nvvidconv ! 
+      video/x-raw, format=BGRx ! 
+      nvvidconv ! video/x-raw,format=BGRx ! 
+      videoconvert ! video/x-raw,format=BGR ! 
+      shmsink socket-path=/tmp/gst_shm7 sync=false wait-for-connection=false shm-size=614400
+
+# 全局设置
+global_settings:
+  # 性能优化选项
+  low_latency_mode: true      # 启用低延迟模式
+  drop_frames: true           # 在缓冲区满时丢弃旧帧
+  max_buffers: 1              # 每个摄像头的最大缓冲区数量
+  
+  # 录制选项
+  record_to_file: true        # 是否同时录制到文件
+  record_directory: "/home/nvidia/workspace/cam_ros2/recording"  # 录制文件保存目录
+  max_recording_size: 1024    # 最大录制文件大小(MB)，0表示无限制
+  max_recording_time: 3600    # 最大录制时间(秒)，0表示无限制
+  
+  # 监控选项
+  enable_performance_monitoring: false  # 启用性能监控
+  performance_log_interval: 2.0       # 性能日志间隔(秒)
+  
+  # 网络流选项
+  enable_rtsp_streaming: false        # 是否启用RTSP流
+  rtsp_port: 8554                     # RTSP服务器端口
+  
+  # 高级编码选项
+  encoding_preset: "high-quality"     # 编码预设: "low-latency", "high-quality", "ultra-low-latency"
+  gop_size: 30                        # 关键帧间隔(帧数)，0表示自动
+  rate_control: "cbr"                 # 码率控制: "cbr"(恒定码率), "vbr"(可变码率)
+  
+  # 系统选项
+  gpu_id: 0                           # 使用的GPU ID(对于多GPU系统)
+  priority: "normal"                  # 进程优先级: "low", "normal", "high", "realtime"
+  
+  # 故障恢复选项
+  auto_restart: true                  # 摄像头故障时自动重启
+  max_restart_attempts: 3             # 最大重启尝试次数
+  restart_delay: 2.0                  # 重启延迟(秒)
+  
+  # 日志选项
+  log_level: "info"                   # 日志级别: "debug", "info", "warn", "error"
+  enable_file_logging: true           # 启用文件日志
+  log_directory: "/home/nvidia/logs"  # 日志文件目录
+  max_log_size: 50                    # 最大日志文件大小(MB)
+  max_log_files: 5                    # 保留的日志文件数量
+
+# 摄像头组配置（可选）
+camera_groups:
+  # 环视摄像头组
+  - name: "surround_view"
+    cameras: ["Front Camera", "Rear Camera", "Left Camera", "Right Camera"]
+    sync_mode: "software"              # 同步模式: "hardware", "software", "none"
+    sync_tolerance: 0.033              # 同步容差(秒)
+    
+  # 驾驶辅助摄像头组
+  - name: "adas"
+    cameras: ["Front Camera", "IR Camera"]
+    sync_mode: "software"
+    sync_tolerance: 0.05
+
+# 主题重映射配置（可选）
+topic_remapping:
+  # 将内部主题名称映射到外部主题名称
+  "camera/front/h265": "/vehicle/camera/front"
+  "camera/rear/h265": "/vehicle/camera/rear"
+  "camera/left/h265": "/vehicle/camera/left"
+  "camera/right/h265": "/vehicle/camera/right"
+  "camera/ir/h265": "/vehicle/camera/ir"
+
+# 自定义参数（可选）
+custom_parameters:
+  # 车辆特定参数
+  vehicle_id: "orin_vehicle_001"
+  vehicle_type: "autonomous"
+  location: "lab"
+  
+  # 应用特定参数
+  application: "research"
+  project: "multi_camera_system"
+  version: "1.2.0"
+  
+  # 时间同步参数
+  use_ptp: false
+  ntp_server: "pool.ntp.org"
+  
+  # 数据保存参数
+  save_metadata: true
+  metadata_format: "json"

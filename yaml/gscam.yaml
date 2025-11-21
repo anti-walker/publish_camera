@@ -1,0 +1,16 @@
+# 共享内存接收端
+gscam:
+  ros__parameters:
+    # 必须和主 pipeline 里的 shmsink 保持一致
+    gscam_config: >
+      shmsrc socket-path=/tmp/gst_shm !
+      video/x-raw,format=RGB,width=320,height=240,framerate=30/1 !
+      videoconvert !
+      appsink
+
+    # 相机帧 id
+    frame_id: "camera_frame"
+
+    # 发布的话题（默认 /image_raw，可改）
+    camera_name: "gscam"
+    camera_info_url: ""    # 没有标定就留空
